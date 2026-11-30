@@ -8,7 +8,7 @@
     "version": "0.15.34"
   },
   "portedOnto": "pi-pstack 0.1.0",
-  "releasedIn": "pi-pstack-updated 0.2.0",
+  "releasedIn": "pi-pstack-updated 0.1.0",
   "upstreamCommitsPorted": [
     "ab1f702 (0.15.35)",
     "c742dd6 (0.15.36, not ported, Orchestrate removed as in 0.15.43 instead)",

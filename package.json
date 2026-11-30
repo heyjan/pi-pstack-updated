@@ -1,6 +1,6 @@
 {
   "name": "pi-pstack-updated",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "description": "Maintained Pi port of Cursor pstack: Poteto Mode, 52 skills, playbooks, and isolated subagents, with explicit confirmation before external writes.",
   "license": "MIT",
   "author": "Jan Mayer (https://github.com/heyjan)",
@@ -10,7 +10,15 @@
     "url": "git+https://github.com/heyjan/pi-pstack-updated.git"
   },
   "bugs": "https://github.com/heyjan/pi-pstack-updated/issues",
-  "keywords": ["pi-package", "pi", "pstack", "poteto-mode", "skills", "subagent", "agent-workflows"],
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pstack",
+    "poteto-mode",
+    "skills",
+    "subagent",
+    "agent-workflows"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -26,8 +34,12 @@
     "LICENSE"
   ],
   "pi": {
-    "extensions": ["./extensions/pstack/index.ts"],
-    "skills": ["./skills"]
+    "extensions": [
+      "./extensions/pstack/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
   },
   "scripts": {
     "test": "npm run test:package && npm run test:extension && npm run test:statechart",

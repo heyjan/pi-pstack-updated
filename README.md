@@ -11,16 +11,16 @@ The package needs Node 22.18 or later. Pick one source:
 pi install npm:pi-pstack-updated
 
 # A pinned npm version
-pi install npm:pi-pstack-updated@0.2.0
+pi install npm:pi-pstack-updated@0.1.0
 
 # A pinned git tag
-pi install git:github.com/heyjan/pi-pstack-updated@v0.2.0
+pi install git:github.com/heyjan/pi-pstack-updated@v0.1.0
 ```
 
 To share the package with everyone who works in one repository, run the install from the repository root with `-l`. Pi writes the entry to `.pi/settings.json` instead of `~/.pi/agent/settings.json`:
 
 ```sh
-pi install -l npm:pi-pstack-updated@0.2.0
+pi install -l npm:pi-pstack-updated@0.1.0
 ```
 
 Restart Pi after an install. Run `pi config` to turn single skills or the extension on or off.
@@ -41,7 +41,7 @@ Do these steps once on each machine.
 2. Install a pinned version:
 
 	```sh
-	pi install npm:pi-pstack-updated@0.2.0
+	pi install npm:pi-pstack-updated@0.1.0
 	```
 
 3. Optional. Start Pi and run `/setup-pstack` to pick models for each role. Without it, every role uses the model of the current session. Model choices live in `~/.pi/agent/pstack/models.json` on each machine and are not part of the package.
@@ -54,7 +54,7 @@ For a team, declare the package in the repository instead of installing it on ea
 
 ```json
 {
-	"packages": ["npm:pi-pstack-updated@0.2.0"]
+	"packages": ["npm:pi-pstack-updated@0.1.0"]
 }
 ```
 

@@ -1,6 +1,6 @@
 # String message content fix
 
-September 30, 2026. Applied first as a local patch to an installed copy of `pi-pstack` 0.1.0. It ships in `pi-pstack-updated` 0.2.0.
+September 30, 2026. Applied first as a local patch to an installed copy of `pi-pstack` 0.1.0. It ships in `pi-pstack-updated` 0.1.0.
 
 ## Problem
 
@@ -25,6 +25,6 @@ The test loads Pi from `node_modules/@earendil-works/pi-coding-agent`. To test a
 
 The test uses Node's `module.registerHooks` and `stripTypeScriptTypes`. The original patch note asked for Node 24 or newer to run it.
 
-## Before 0.2.0
+## Before `pi-pstack-updated`
 
-Reinstalling or updating the old `pi-pstack` package overwrote the local patch, so it had to be applied again by hand. Installing `pi-pstack-updated` 0.2.0 or later removes that step.
+Reinstalling or updating the old `pi-pstack` package overwrote the local patch, so it had to be applied again by hand. Installing `pi-pstack-updated` removes that step.

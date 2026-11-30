@@ -1,6 +1,6 @@
 # Add sharpen and statechart from upstream 0.15.42
 
-November 30, 2026. Added two skills from Cursor pstack `bf0c7cd` (0.15.42) to the installed port. Both ship in `pi-pstack-updated` 0.2.0.
+November 30, 2026. Added two skills from Cursor pstack `bf0c7cd` (0.15.42) to the installed port. Both ship in `pi-pstack-updated` 0.1.0.
 
 ## Changes
 

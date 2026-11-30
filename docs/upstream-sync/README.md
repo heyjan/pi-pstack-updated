@@ -16,7 +16,7 @@ These records describe each change that brought the Pi port closer to Cursor pst
 
 An earlier update on 2026-10-15 moved the port to upstream 0.15.25 (`99743e9`). It has no record in this repository.
 
-All five changes ship together in `pi-pstack-updated` 0.2.0. Before that release, each change was applied to an installed copy of `pi-pstack` 0.1.0. The local backups, logs, and validator scripts that the records mention stayed on the machine that ran the update.
+All five changes ship together in `pi-pstack-updated` 0.1.0. Before that release, each change was applied to an installed copy of `pi-pstack` 0.1.0. The local backups, logs, and validator scripts that the records mention stayed on the machine that ran the update.
 
 ## Add a record
 

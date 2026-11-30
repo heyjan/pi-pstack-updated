@@ -1,6 +1,6 @@
 # Pi-port fixes and Orchestrate removal
 
-November 30, 2026, 13:12 UTC. This step resolved the two items that the [0.15.42 update](20261130T113521Z-upstream-bf0c7cd.md) left pending. It also fixed three skills that still described Cursor primitives. The changes ship in `pi-pstack-updated` 0.2.0.
+November 30, 2026, 13:12 UTC. This step resolved the two items that the [0.15.42 update](20261130T113521Z-upstream-bf0c7cd.md) left pending. It also fixed three skills that still described Cursor primitives. The changes ship in `pi-pstack-updated` 0.1.0.
 
 ## Orchestrate removal
 

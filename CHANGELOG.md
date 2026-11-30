@@ -2,7 +2,7 @@
 
 This file lists user-facing changes to `pi-pstack-updated`. Pi shows new entries after an update. Sync details live in [`docs/upstream-sync/`](docs/upstream-sync/README.md).
 
-## [0.2.0] - 2026-11-30
+## [0.1.0] - 2026-11-30
 
 First release as `pi-pstack-updated`. It continues `pi-pstack` 0.1.0 and tracks upstream pstack 0.15.42 (`bf0c7cd`). If you have `pi-pstack` installed, remove it before you install this package, because both register the `subagent` tool and the `/poteto-mode` and `/setup-pstack` commands.
 
@@ -41,11 +41,9 @@ First release as `pi-pstack-updated`. It continues `pi-pstack` 0.1.0 and tracks 
 - The plan checker handles matching multi-backtick spans.
 - `swarm` no longer refers to Cursor cloud workers or `cloud_base_branch`.
 
-## [0.1.0] - 2026-08-08
+## Based on `pi-pstack` 0.1.0 (2026-08-08)
 
-Initial Pi port of Cursor pstack by kkgogogo17, published to npm as `pi-pstack`.
-
-### Added
+This package starts from the initial Pi port of Cursor pstack by kkgogogo17, published to npm as `pi-pstack`. That port included:
 
 - 44 pstack skills with their references, playbooks, and helper scripts.
 - The `poteto-agent` and `comment-sicko` subagent definitions.
