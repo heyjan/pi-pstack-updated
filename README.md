@@ -1,10 +1,25 @@
 # pi-pstack-updated
 
-`pi-pstack-updated` is a maintained [Pi](https://pi.dev) package that ports Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack) to Pi. It ships Poteto Mode, 52 skills with their playbooks and helper scripts, two subagent definitions, and an extension that runs isolated Pi subagents. It tracks upstream pstack 0.15.42 (commit `bf0c7cd`), recorded in [`upstream.json`](upstream.json). It continues the original Pi port, [`pi-pstack`](https://github.com/kkgogogo17/pi-pstack) 0.1.0 by kkgogogo17, which has had no release since 2026-08-08. Agents in this package ask before any external or irreversible action, which is stricter than upstream pstack.
+[![npm](https://img.shields.io/npm/v/pi-pstack-updated)](https://www.npmjs.com/package/pi-pstack-updated) [![CI](https://github.com/heyjan/pi-pstack-updated/actions/workflows/ci.yml/badge.svg)](https://github.com/heyjan/pi-pstack-updated/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![pstack](https://img.shields.io/badge/upstream%20pstack-0.15.42-black)](upstream.json)
+
+Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack) for [Pi](https://pi.dev). You get Poteto Mode, 52 skills, 22 playbooks, two bundled agents, and an extension that runs isolated Pi subagents. Agents ask before any external or irreversible action.
+
+```sh
+pi install npm:pi-pstack-updated
+```
+
+## Why this package
+
+The original Pi port, [`pi-pstack`](https://github.com/kkgogogo17/pi-pstack) 0.1.0, has had no release since 2026-08-08. Upstream pstack has moved on since then. This package continues that port and keeps it current.
+
+- **Synced to upstream pstack 0.15.42.** [`upstream.json`](upstream.json) records the exact commit. A sync script and a test suite make each later sync a reviewed, rerunnable step.
+- **Self-contained.** It ships its own `subagent` tool, so it needs no other Pi package.
+- **Stricter about external actions.** Upstream lets agents post to chat, update tickets, and start evals without asking. Here, agents ask before every push, PR change, CI trigger, merge, deploy, deletion, or outside message. The extension also asks before risky shell commands.
+- **Fixed for Pi.** It includes a fix for a `subagent` crash on string message content, `statechart` running from a Pi install, and skills that no longer mention Cursor-only features.
 
 ## Install
 
-The package needs Node 22.18 or later. Pick one source:
+The package needs Node 22.18 or later. It was tested with Pi 1.6.0. Pick one source:
 
 ```sh
 # Latest release from npm
@@ -24,6 +39,40 @@ pi install -l npm:pi-pstack-updated@0.1.0
 ```
 
 Restart Pi after an install. Run `pi config` to turn single skills or the extension on or off.
+
+Do not load this package together with the original `pi-pstack` or another package that registers a `subagent` tool. Only one of them can own the tool and the `/poteto-mode` command.
+
+## Quick start
+
+```text
+/poteto-mode investigate the flaky retry test, fix it, then verify it
+/poteto-mode off
+/skill:poteto-help which skill should I use to review this diff?
+```
+
+`/poteto-mode` turns on Poteto Mode for the current session and loads the `poteto-mode` skill. It picks a playbook for the task, keeps a checklist, delegates bounded work to subagents, and verifies the result before it reports. The mode persists in the session until you run `/poteto-mode off`. `/skill:poteto-mode` loads the skill for one request.
+
+Every model role uses the current session's model by default, so no setup is needed. Run `/setup-pstack` to pick models per role. See [Model roles](#model-roles).
+
+## What you get
+
+| Skill | Use it to |
+|---|---|
+| `/poteto-mode` | Work any non-trivial task with a playbook: investigation, bug fix, perf issue, feature, refactoring, prototype, PR babysitting, shipping, autonomous runs, and more |
+| `/skill:poteto-help` | Find the right skill or playbook for a task |
+| `/skill:how`, `/skill:why` | Explain how code works now, or why it was built that way, from the commit and PR record |
+| `/skill:architect`, `/skill:arena` | Settle a design before coding, or compare several attempts and merge the best parts |
+| `/skill:interrogate` | Have adversaries try to break a change, keeping only findings proven by a run |
+| `/skill:swarm` | Fan out parallel workers over slices or as a race |
+| `/skill:blast-radius` | Check what a small diff breaks outside itself |
+| `/skill:tdd`, `/skill:benchmark-checklist` | Fix test-first, or vet a measured performance number |
+| `/skill:recall`, `/skill:ketchup` | Rebuild context from recent sessions, or catch up on this one |
+| `/skill:sharpen` | Rewrite a prompt deeper, not bigger, before sending it |
+| `/skill:statechart` | Check a TLA+ model and draw it as a Mermaid statechart (needs Java and TLC) |
+| `/skill:unslop`, `/skill:technical-writing` | Remove AI tells from prose, or write docs, PRs, and commit messages |
+| `/skill:reflect`, `/skill:automate-me` | Turn a finished run or your habits into skill edits |
+
+The other skills cover verification drivers, comment review, catch-ups, plain restatements, TypeScript rules, decision trails, and 24 engineering principles such as Prove It Works and Fix Root Causes. Run `ls skills` in the package, or `/skill:poteto-help`, for the full list.
 
 ## Deploy to several workplaces
 
@@ -62,17 +111,7 @@ Save this as `.pi/settings.json` in the repository, or create it with `pi instal
 
 After an update, Pi shows the new `CHANGELOG.md` entries under "Extension Updates" on the next fresh start.
 
-## Quick start
-
-```text
-/setup-pstack
-/poteto-mode investigate the flaky retry test, fix it, then verify it
-/poteto-mode off
-```
-
-`/poteto-mode` turns on Poteto Mode for the current session and loads the `poteto-mode` skill. The mode persists in the session until you run `/poteto-mode off`. `/skill:poteto-mode` loads the skill for one request. Other skills use Pi's standard form, such as `/skill:how`, `/skill:unslop`, or `/skill:poteto-help`.
-
-## What the package contains
+## Extension, tools, and agents
 
 The extension in `extensions/pstack/` registers four tools and two commands.
 
@@ -180,6 +219,19 @@ The port replaces Cursor-only behavior with Pi equivalents:
 | Cursor Team Kit skills | capability detection and project-native verification tooling |
 
 The helper scripts in `skills/poteto-mode/scripts/` keep their upstream runtime, and their tests use Bun. The PR workflows in the skills need an authenticated `gh`.
+
+## What's not included
+
+These upstream skills are left out. [`upstream.json`](upstream.json) lists them.
+
+| Upstream skill | Reason |
+|---|---|
+| `make-bot-ui` | Describes a Cursor-only bot UI |
+| `ketchup-video` | Renders a slide video, which a terminal cannot play inline. `/skill:ketchup` gives the same content as text |
+| `correct`, `in-your-own-words`, `reframe` | Not ported yet |
+| `create-formal-verification-skill`, `maintain-formal-verification-skill` | Not ported yet. The `setup-pstack` formal-verification offer that depends on them is left out too |
+
+The port also leaves out Cursor's default model names and their migrations, and the Orchestrate playbook, which upstream removed in 0.15.43. Program-scale work routes to `figure-it-out`.
 
 ## Changes since pi-pstack 0.1.0
 
