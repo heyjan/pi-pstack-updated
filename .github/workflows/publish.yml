@@ -26,8 +26,17 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package.json version $expected." >&2
             exit 1
           fi
+      - name: Skip a version already on npm
+        id: published
+        run: |
+          spec="$(node -p 'const p=require("./package.json"); p.name+"@"+p.version')"
+          if npm view "$spec" version >/dev/null 2>&1; then
+            echo "$spec is already published."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci
       - run: npm test
-      - run: npm publish --provenance --access public
+      - if: steps.published.outputs.skip != 'true'
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
