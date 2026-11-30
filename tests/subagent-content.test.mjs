@@ -7,9 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-// Point PI_PACKAGE_ROOT at the installed @earendil-works/pi-coding-agent directory.
-const root = process.env.PI_PACKAGE_ROOT;
-if (!root) throw new Error("Set PI_PACKAGE_ROOT to the installed pi-coding-agent package directory.");
+const root = process.env.PI_PACKAGE_ROOT ?? fileURLToPath(new URL("../node_modules/@earendil-works/pi-coding-agent", import.meta.url));
 const hostURL = pathToFileURL(path.join(root, "dist/index.js")).href;
 registerHooks({
   resolve(specifier, context, nextResolve) {
