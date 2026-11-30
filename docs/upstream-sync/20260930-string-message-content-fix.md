@@ -1,24 +1,30 @@
 # String message content fix
 
-The installed pi-pstack extension's textParts function assumed all Pi messages had array content. System and user messages may contain a string. Progress rendering and child process close then raised an uncaught TypeError.
+September 30, 2026. Applied first as a local patch to an installed copy of `pi-pstack` 0.1.0. It ships in `pi-pstack-updated` 0.2.0.
 
-The local fix checks for string content before calling flatMap. No Pi core or skill changes are needed.
+## Problem
 
-Patched file: ~/.pi/agent/npm/node_modules/pi-pstack/extensions/pstack/index.ts
-Regression tests: ~/.pi/agent/npm/node_modules/pi-pstack/tests/subagent-content.test.mjs
+The extension's `textParts` function assumed that every Pi message had array content. System and user messages can hold a plain string. Progress rendering and child-process close then threw an uncaught `TypeError`, and the `subagent` call failed.
 
-Run the tests with Node 24 or newer. Set PI_PACKAGE_ROOT to the installed @earendil-works/pi-coding-agent package directory:
+## Fix
 
-```sh
-PI_PACKAGE_ROOT=/path/to/node_modules/@earendil-works/pi-coding-agent \
-  node --test ~/.pi/agent/npm/node_modules/pi-pstack/tests/subagent-content.test.mjs
-```
+`textParts` in [`extensions/pstack/index.ts`](../../extensions/pstack/index.ts) checks for string content before it calls `flatMap`. No Pi core change and no skill change was needed.
 
-The tests run the actual subagent tool with a simulated JSON-mode child process. They cover string and block messages, image filtering, tool-call details, usage, progress updates and child exit in single, parallel and chain modes. They make no model requests.
+## Tests
 
-Run /reload or restart Pi to load the patched extension. An npm package reinstall/update can overwrite this local patch. The patch is preserved here and can be reapplied if the upstream package still lacks the check:
+[`tests/subagent-content.test.mjs`](../../tests/subagent-content.test.mjs) runs the real `subagent` tool against a simulated JSON-mode child process. It covers string and block messages, image filtering, tool-call details, usage, progress updates, and child exit in single, parallel, and chain modes. It makes no model requests.
+
+Run the test from the repository root:
 
 ```sh
-patch --forward -p1 -d ~/.pi/agent/npm/node_modules/pi-pstack \
-  < ~/.pi/agent/pstack/patches/string-message-content.patch
+npm install
+npm run test:extension
 ```
+
+The test loads Pi from `node_modules/@earendil-works/pi-coding-agent`. To test against another Pi install, set `PI_PACKAGE_ROOT` to its package directory.
+
+The test uses Node's `module.registerHooks` and `stripTypeScriptTypes`. The original patch note asked for Node 24 or newer to run it.
+
+## Before 0.2.0
+
+Reinstalling or updating the old `pi-pstack` package overwrote the local patch, so it had to be applied again by hand. Installing `pi-pstack-updated` 0.2.0 or later removes that step.

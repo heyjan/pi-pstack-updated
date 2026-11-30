@@ -1,193 +1,118 @@
 {
   "upstream": "cursor/plugins",
-  "commit": "bf0c7cd",
+  "upstreamPath": "pstack",
+  "commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
   "upstreamVersion": "0.15.42",
-  "installedPackageVersion": "0.1.0",
   "previousUpstream": {
     "commit": "519d36aa98955bf680db01bcde5fdfba686dc901",
     "version": "0.15.34"
   },
+  "portedOnto": "pi-pstack 0.1.0",
+  "releasedIn": "pi-pstack-updated 0.2.0",
   "upstreamCommitsPorted": [
     "ab1f702 (0.15.35)",
-    "c742dd6 (0.15.36, pending approval)",
+    "c742dd6 (0.15.36, not ported, Orchestrate removed as in 0.15.43 instead)",
     "bf0c7cd (0.15.37-0.15.42)"
   ],
-  "scope": "Local scoped Pi port of upstream changes to installed skills, not a full upstream import or package release",
-  "files": [
-    "agents/comment-sicko.md",
-    "agents/poteto-agent.md",
-    "extensions/pstack/config.ts",
-    "skills/architect/SKILL.md",
-    "skills/architect/references/design-red-flags.md",
-    "skills/architect/references/rationale-template.md",
-    "skills/architect/references/runner-prompt.md",
-    "skills/arena/SKILL.md",
-    "skills/benchmark-checklist/SKILL.md",
-    "skills/blast-radius/SKILL.md",
-    "skills/how/SKILL.md",
-    "skills/how/references/critic-prompt.md",
-    "skills/how/references/critique-rubric.md",
-    "skills/interrogate/SKILL.md",
-    "skills/ketchup/SKILL.md",
-    "skills/no-comments/SKILL.md",
-    "skills/poteto-help/SKILL.md",
-    "skills/poteto-help/references/prompting.md",
-    "skills/poteto-help/references/recipes.md",
-    "skills/poteto-mode/SKILL.md",
-    "skills/poteto-mode/playbooks/authoring-a-skill.md",
-    "skills/poteto-mode/playbooks/autonomous-run.md",
-    "skills/poteto-mode/playbooks/autopilot-full.md",
-    "skills/poteto-mode/playbooks/autopilot-stack.md",
-    "skills/poteto-mode/playbooks/babysit.md",
-    "skills/poteto-mode/playbooks/bug-fix.md",
-    "skills/poteto-mode/playbooks/eval.md",
-    "skills/poteto-mode/playbooks/feature.md",
-    "skills/poteto-mode/playbooks/hillclimb.md",
-    "skills/poteto-mode/playbooks/investigation.md",
-    "skills/poteto-mode/playbooks/multi-phase-plan.md",
-    "skills/poteto-mode/playbooks/opening-a-pr.md",
-    "skills/poteto-mode/playbooks/pause-safely.md",
-    "skills/poteto-mode/playbooks/perf-issue.md",
-    "skills/poteto-mode/playbooks/refactoring.md",
-    "skills/poteto-mode/playbooks/runtime-forensics.md",
-    "skills/poteto-mode/playbooks/session-pickup.md",
-    "skills/poteto-mode/playbooks/shipping.md",
-    "skills/poteto-mode/playbooks/trace-forensics.md",
-    "skills/poteto-mode/playbooks/visual-parity.md",
-    "skills/poteto-mode/playbooks/worktree-cleanup.md",
-    "skills/poteto-mode/references/bugbot-triage.md",
-    "skills/poteto-mode/references/plan.md",
-    "skills/poteto-mode/scripts/check-plan.mjs",
-    "skills/poteto-mode/scripts/check-plan.test.ts",
-    "skills/poteto-mode/scripts/package.json",
-    "skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts",
-    "skills/poteto-mode/scripts/watch-pr/github.test.ts",
-    "skills/poteto-mode/scripts/watch-pr/github.ts",
-    "skills/poteto-mode/scripts/watch-pr/policy.test.ts",
-    "skills/poteto-mode/scripts/watch-pr/policy.ts",
-    "skills/poteto-mode/scripts/watch-pr/types.ts",
-    "skills/poteto-mode/scripts/worktree-audit.sh",
-    "skills/principle-attack-the-premise/SKILL.md",
-    "skills/principle-explain-the-number/SKILL.md",
-    "skills/principle-test-behavior-not-implementation/SKILL.md",
-    "skills/recall/SKILL.md",
-    "skills/reflect/SKILL.md",
-    "skills/reflect/references/synthesizer.md",
-    "skills/setup-pstack/SKILL.md",
-    "skills/show-me-your-work/scripts/log.sh",
-    "skills/swarm/SKILL.md",
-    "skills/teach/SKILL.md",
-    "skills/typescript-best-practices/SKILL.md",
-    "skills/typescript-best-practices/references/patterns.md",
-    "skills/unslop/SKILL.md",
-    "skills/why/SKILL.md"
+  "records": [
+    "20261130T113521Z-upstream-bf0c7cd.md",
+    "20261130T130126Z-add-sharpen-statechart.md",
+    "20261130-pi-fixes-orchestrate.md"
   ],
-  "backup": "/home/heyjan/.pi/agent/pstack/backups/20261130T113521Z-before-upstream-bf0c7cd",
-  "previousRecord": "/home/heyjan/.pi/agent/pstack/backups/20261130T113521Z-before-upstream-bf0c7cd/last-skill-update.json",
-  "updatedAt": "2026-11-30T12:00:00Z",
-  "updatedFiles": [
-    "agents/comment-sicko.md",
-    "extensions/pstack/config.ts",
-    "skills/architect/SKILL.md",
-    "skills/arena/SKILL.md",
-    "skills/blast-radius/SKILL.md",
-    "skills/how/SKILL.md",
-    "skills/interrogate/SKILL.md",
-    "skills/no-comments/SKILL.md",
-    "skills/poteto-help/SKILL.md",
-    "skills/poteto-help/references/recipes.md",
-    "skills/poteto-mode/SKILL.md",
-    "skills/poteto-mode/playbooks/autonomous-run.md",
-    "skills/poteto-mode/playbooks/autopilot-full.md",
-    "skills/poteto-mode/playbooks/autopilot-stack.md",
-    "skills/poteto-mode/playbooks/babysit.md",
-    "skills/poteto-mode/playbooks/bug-fix.md",
-    "skills/poteto-mode/playbooks/feature.md",
-    "skills/poteto-mode/playbooks/hillclimb.md",
-    "skills/poteto-mode/playbooks/investigation.md",
-    "skills/poteto-mode/playbooks/multi-phase-plan.md",
-    "skills/poteto-mode/playbooks/opening-a-pr.md",
-    "skills/poteto-mode/playbooks/perf-issue.md",
-    "skills/poteto-mode/playbooks/refactoring.md",
-    "skills/principle-explain-the-number/SKILL.md",
-    "skills/recall/SKILL.md",
-    "skills/reflect/references/synthesizer.md",
-    "skills/setup-pstack/SKILL.md",
-    "skills/teach/SKILL.md",
-    "skills/why/SKILL.md"
-  ],
-  "removedFiles": [
-    "skills/how/references/explainer-prompt.md",
-    "skills/how/references/explorer-prompt.md",
-    "skills/interrogate/references/code-quality-review.md",
-    "skills/interrogate/references/lead-judgment.md",
-    "skills/interrogate/references/reviewer-prompt.md",
-    "skills/interrogate/references/rubric.md",
-    "skills/why/references/epistemics.md",
-    "skills/why/references/investigator-prompt.md",
-    "skills/why/references/source-playbook.md",
-    "skills/why/references/synthesizer-prompt.md",
-    "skills/why/references/sources/code-archaeology.md",
-    "skills/why/references/sources/databricks.md",
-    "skills/why/references/sources/datadog.md",
-    "skills/why/references/sources/incident-postmortem.md",
-    "skills/why/references/sources/linear.md",
-    "skills/why/references/sources/notion.md",
-    "skills/why/references/sources/sentry.md",
-    "skills/why/references/sources/slack.md"
-  ],
-  "pendingApproval": [],
-  "skipped": [
-    "Cursor default model slugs, budgets, effort tokens, defaults markers and slug migrations",
-    "Background steer/resume and Task slug fallbacks (no Pi equivalent)",
-    "README, docs/guide, docs/harness, Benny automations, plugin manifests",
-    "Upstream-only skills: sharpen, statechart, ketchup-video and the rest listed in upstreamOnlySkills"
-  ],
-  "upstreamOnlySkills": [
-    "correct",
-    "create-formal-verification-skill",
-    "in-your-own-words",
-    "ketchup-video",
-    "maintain-formal-verification-skill",
-    "make-bot-ui"
-  ],
-  "localAdaptations": [
-    "Preserved Pi model routing, local process limits, scoped transcripts, confirmation gates, and the subagent string-content crash fix",
-    "Reflect copies approved edits out of installed packages, preserves external references, validates relocated helpers, and requires approval for tracker submissions",
-    "Poteto-help identifies all uninstalled skills as upstream-only",
-    "how starts one poteto-agent delegate without a role; the Pi-only critique route to interrogate stays",
-    "Arena families are read from the model id, not the Pi provider; inherit-parent never judges, so an unconfigured cross-judge pool skips the judge",
-    "Autopilot pushes, restacks and merges keep explicit confirmation",
-    "Extension ROLE_NAMES drops how explorer, how explainer, how critics, why investigators, why synthesizer"
-  ],
-  "validation": {
-    "piSkillLoader": {
-      "loaded": 50,
-      "diagnostics": 0
-    },
-    "portValidator": "pass (validate-port.mjs; negative checks for retired roles and confirmation gates fail as expected)",
-    "subagentRegressionTests": {
-      "passed": 3,
-      "failed": 0
-    },
-    "liveExtensionLoad": "fresh Pi child loaded pstack_config with the new role list",
-    "helperTests": "not rerun; no helper script changed",
-    "artifacts": "/home/heyjan/.pi/agent/pstack/updates/20261130T113521Z-upstream-bf0c7cd",
-    "runtime": {
-      "node": "26.12.1"
-    }
-  },
-  "followups": [
+  "steps": [
     {
+      "change": "Scoped port of upstream 0.15.35 to 0.15.42",
+      "at": "2026-11-30T11:35:21Z",
+      "updatedFiles": [
+        "agents/comment-sicko.md",
+        "extensions/pstack/config.ts",
+        "skills/architect/SKILL.md",
+        "skills/arena/SKILL.md",
+        "skills/blast-radius/SKILL.md",
+        "skills/how/SKILL.md",
+        "skills/interrogate/SKILL.md",
+        "skills/no-comments/SKILL.md",
+        "skills/poteto-help/SKILL.md",
+        "skills/poteto-help/references/recipes.md",
+        "skills/poteto-mode/SKILL.md",
+        "skills/poteto-mode/playbooks/autonomous-run.md",
+        "skills/poteto-mode/playbooks/autopilot-full.md",
+        "skills/poteto-mode/playbooks/autopilot-stack.md",
+        "skills/poteto-mode/playbooks/babysit.md",
+        "skills/poteto-mode/playbooks/bug-fix.md",
+        "skills/poteto-mode/playbooks/feature.md",
+        "skills/poteto-mode/playbooks/hillclimb.md",
+        "skills/poteto-mode/playbooks/investigation.md",
+        "skills/poteto-mode/playbooks/multi-phase-plan.md",
+        "skills/poteto-mode/playbooks/opening-a-pr.md",
+        "skills/poteto-mode/playbooks/perf-issue.md",
+        "skills/poteto-mode/playbooks/refactoring.md",
+        "skills/principle-explain-the-number/SKILL.md",
+        "skills/recall/SKILL.md",
+        "skills/reflect/references/synthesizer.md",
+        "skills/setup-pstack/SKILL.md",
+        "skills/teach/SKILL.md",
+        "skills/why/SKILL.md"
+      ],
+      "removedFiles": [
+        "skills/how/references/explainer-prompt.md",
+        "skills/how/references/explorer-prompt.md",
+        "skills/interrogate/references/code-quality-review.md",
+        "skills/interrogate/references/lead-judgment.md",
+        "skills/interrogate/references/reviewer-prompt.md",
+        "skills/interrogate/references/rubric.md",
+        "skills/why/references/epistemics.md",
+        "skills/why/references/investigator-prompt.md",
+        "skills/why/references/source-playbook.md",
+        "skills/why/references/synthesizer-prompt.md",
+        "skills/why/references/sources/code-archaeology.md",
+        "skills/why/references/sources/databricks.md",
+        "skills/why/references/sources/datadog.md",
+        "skills/why/references/sources/incident-postmortem.md",
+        "skills/why/references/sources/linear.md",
+        "skills/why/references/sources/notion.md",
+        "skills/why/references/sources/sentry.md",
+        "skills/why/references/sources/slack.md"
+      ],
+      "skipped": [
+        "Cursor default model slugs, budgets, effort tokens, defaults markers and slug migrations",
+        "Background steer/resume and Task slug fallbacks (no Pi equivalent)",
+        "README, docs/guide, docs/harness, Benny automations, plugin manifests",
+        "Upstream-only skills listed in upstreamOnlySkills"
+      ],
+      "localAdaptations": [
+        "Preserved Pi model routing, local process limits, scoped transcripts, confirmation gates, and the subagent string-content crash fix",
+        "Reflect copies approved edits out of installed packages, preserves external references, validates relocated helpers, and requires approval for tracker submissions",
+        "Poteto-help identifies all uninstalled skills as upstream-only",
+        "how starts one poteto-agent delegate without a role; the Pi-only critique route to interrogate stays",
+        "Arena families are read from the model id, not the Pi provider; inherit-parent never judges, so an unconfigured cross-judge pool skips the judge",
+        "Autopilot pushes, restacks and merges keep explicit confirmation",
+        "Extension ROLE_NAMES drops how explorer, how explainer, how critics, why investigators, why synthesizer"
+      ],
+      "validation": {
+        "piSkillLoader": {
+          "loaded": 50,
+          "diagnostics": 0
+        },
+        "portValidator": "pass (validate-port.mjs; negative checks for retired roles and confirmation gates fail as expected)",
+        "subagentRegressionTests": {
+          "passed": 3,
+          "failed": 0
+        },
+        "liveExtensionLoad": "fresh Pi child loaded pstack_config with the new role list",
+        "helperTests": "not rerun; no helper script changed",
+        "runtime": {
+          "node": "26.12.1"
+        }
+      }
+    },
+    {
+      "change": "Add sharpen and statechart",
+      "at": "2026-11-30T13:10:00Z",
       "skills": [
         "sharpen",
         "statechart"
       ],
-      "commit": "bf0c7cd",
-      "upstreamVersion": "0.15.42",
-      "addedAt": "2026-11-30T13:10:00Z",
-      "backup": "/home/heyjan/.pi/agent/pstack/backups/20261130T130126Z-before-sharpen-statechart",
-      "artifacts": "/home/heyjan/.pi/agent/pstack/updates/20261130T130126Z-add-sharpen-statechart",
       "localAdaptations": [
         "Descriptions use /skill:<name>",
         "statechart SKILL.md names the TLA2TOOLS/JAVA alternative to mise and forbids installing mise, Java or TLC without approval",
@@ -212,8 +137,6 @@
     {
       "change": "Pi-port fixes and Orchestrate removal",
       "at": "2026-11-30T13:15:00Z",
-      "backup": "/home/heyjan/.pi/agent/pstack/backups/20261130T131255Z-before-pi-fixes-orchestrate",
-      "artifacts": "/home/heyjan/.pi/agent/pstack/updates/20261130T131255Z-pi-fixes-orchestrate",
       "upstreamBasis": "Orchestrate removed as upstream 0.15.43 (2f87c85) did; @casualjim/pi-pstack, @zenspc/pi-pstack and @justjoshn/pi-pstack-v2 also ship without it",
       "changed": [
         "skills/swarm/SKILL.md (local Pi workers, batch limits, worktree cwd instead of cloud_base_branch)",
@@ -226,7 +149,7 @@
         "skills/poteto-mode/playbooks/orchestrate.md",
         "skills/poteto-mode/scripts/orch/"
       ],
-      "userConfig": "Removed how explorer, how explainer, how critics, why investigators, why synthesizer from ~/.pi/agent/pstack/models.json (13 roles remain)",
+      "userConfig": "Removed how explorer, how explainer, how critics, why investigators, why synthesizer from ~/.pi/agent/pstack/models.json on the updating machine (13 roles remain)",
       "validation": {
         "piSkillLoader": {
           "loaded": 52,
@@ -241,5 +164,14 @@
         "helperTests": "not run; bun is not installed and only the orch entry was removed"
       }
     }
-  ]
+  ],
+  "upstreamOnlySkills": [
+    "correct",
+    "create-formal-verification-skill",
+    "in-your-own-words",
+    "ketchup-video",
+    "maintain-formal-verification-skill",
+    "make-bot-ui"
+  ],
+  "pendingApproval": []
 }
