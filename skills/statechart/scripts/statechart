@@ -1,0 +1,46 @@
+#!/bin/sh
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in
+    /*) self=$link ;;
+    *) self=$(dirname "$self")/$link ;;
+  esac
+done
+entry=$(dirname "$self")/statechart.ts
+# Pi installs packages under node_modules, where Node refuses to strip TypeScript types.
+# Run from a copy keyed by the scripts' content, outside node_modules.
+case $entry in
+  */node_modules/*)
+    src=$(dirname "$entry")
+    key=$(cd "$src" && find . -path ./test -prune -o -type f -name '*.ts' -print | LC_ALL=C sort | xargs cat | cksum | cut -d' ' -f1)
+    dest=${XDG_CACHE_HOME:-$HOME/.cache}/pi-pstack/statechart-$key
+    if [ ! -f "$dest/statechart.ts" ]; then
+      mkdir -p "$(dirname "$dest")"
+      tmp=$(mktemp -d "$dest.XXXXXX")
+      (cd "$src" && find . -path ./test -prune -o -type f -name '*.ts' -print | while read -r f; do mkdir -p "$tmp/$(dirname "$f")" && cp "$f" "$tmp/$f"; done)
+      cp "$src/package.json" "$tmp/"
+      mv -T "$tmp" "$dest" 2>/dev/null || { [ -f "$dest/statechart.ts" ] || mv "$tmp" "$dest"; rm -rf "$tmp"; }
+    fi
+    entry=$dest/statechart.ts
+    ;;
+esac
+version() {
+  command -v "$1" >/dev/null || { echo 0; return; }
+  "$1" --version 2>/dev/null | sed -n '1s/[^0-9]*\([0-9]*\)\.\([0-9]*\)\.\([0-9]*\).*/\1 \2 \3/p' | {
+    read -r major minor patch
+    echo $((${major:-0} * 1000000 + ${minor:-0} * 1000 + ${patch:-0}))
+  }
+}
+node=$(version node)
+if [ "$node" -ge 23006000 ] || { [ "$node" -ge 22018000 ] && [ "$node" -lt 23000000 ]; }; then
+  exec node --disable-warning=ExperimentalWarning "$entry" "$@"
+fi
+if [ "$(version bun)" -ge 1001005 ]; then
+  exec bun "$entry" "$@"
+fi
+if [ "$(version deno)" -ge 2000000 ]; then
+  exec deno run --quiet --no-prompt --allow-read --allow-write --allow-run --allow-env "$entry" "$@"
+fi
+echo "statechart needs Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later." >&2
+exit 127
