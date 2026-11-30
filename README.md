@@ -40,7 +40,7 @@ pi install -l npm:pi-pstack-updated@0.1.0
 
 Restart Pi after an install. Run `pi config` to turn single skills or the extension on or off.
 
-Do not load this package together with the original `pi-pstack` or another package that registers a `subagent` tool. Only one of them can own the tool and the `/poteto-mode` command.
+Do not load this package together with another pstack package or any package that registers a `subagent` tool. Only one of them can own the tool and the `/poteto-mode` command.
 
 ## Quick start
 
@@ -78,14 +78,12 @@ The other skills cover verification drivers, comment review, catch-ups, plain re
 
 Do these steps once on each machine.
 
-1. Remove the original `pi-pstack` if it is installed. It registers the same `subagent` tool and the same `/poteto-mode` and `/setup-pstack` commands, so the two packages conflict. Run `pi list` to see the exact source, then remove it:
+1. Remove any other pstack package. Run `pi list` and pass each one's source to `pi remove`:
 
 	```sh
 	pi list
-	pi remove npm:pi-pstack
+	pi remove <source>
 	```
-
-	If `pi list` shows a git source such as `git:github.com/kkgogogo17/pi-pstack@v0.1.0`, pass that source to `pi remove` instead.
 
 2. Install a pinned version:
 
@@ -107,7 +105,7 @@ For a team, declare the package in the repository instead of installing it on ea
 }
 ```
 
-Save this as `.pi/settings.json` in the repository, or create it with `pi install -l`. Pi installs project packages after each user grants project trust. A project entry replaces a personal entry for the same package. A personal install of the old `npm:pi-pstack` is a different package, so each user still removes it by hand.
+Save this as `.pi/settings.json` in the repository, or create it with `pi install -l`. Pi installs project packages after each user grants project trust. A project entry replaces a personal entry for the same package. Another pstack package that a user installed personally still has to be removed on that machine.
 
 After an update, Pi shows the new `CHANGELOG.md` entries under "Extension Updates" on the next fresh start.
 
@@ -233,20 +231,9 @@ These upstream skills are left out. [`upstream.json`](upstream.json) lists them.
 
 The port also leaves out Cursor's default model names and their migrations, and the Orchestrate playbook, which upstream removed in 0.15.43. Program-scale work routes to `figure-it-out`.
 
-## Changes since pi-pstack 0.1.0
-
-This fork differs from the original `pi-pstack` 0.1.0 in these ways:
-
-- It syncs to upstream pstack 0.15.42.
-- It adds eight skills, including `sharpen`, `statechart`, `ketchup`, `poteto-help`, and `benchmark-checklist`. The original shipped 44.
-- It fixes a `subagent` crash when a Pi message has string content, and adds regression tests for it.
-- It removes the Orchestrate playbook and its `orch` helper, as upstream 0.15.43 did. Program-scale work routes to `figure-it-out`.
-- `how` and `why` are single files. Their five retired model roles are gone.
-- `swarm`, `reflect`, and `setup-pstack` use Pi primitives instead of leftover Cursor ones.
-
-[`CHANGELOG.md`](CHANGELOG.md) lists every user-facing change. [`docs/upstream-sync/`](docs/upstream-sync/README.md) records each sync in detail.
-
 ## Update from upstream pstack
+
+[`CHANGELOG.md`](CHANGELOG.md) lists every user-facing change, and [`docs/upstream-sync/`](docs/upstream-sync/README.md) records each sync in detail.
 
 [`upstream.json`](upstream.json) records the upstream commit and version this package matches, the upstream skills it leaves out, and what it does not port. To move to a newer upstream commit:
 
@@ -305,6 +292,5 @@ The `pi-package` keyword in `package.json` lists the package in the [Pi package 
 The package is MIT licensed. See [`LICENSE`](LICENSE).
 
 - pstack for Cursor is by Lauren Tan (poteto), MIT licensed, at [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack).
-- The original Pi port, `pi-pstack` 0.1.0, is by kkgogogo17, MIT licensed, at [kkgogogo17/pi-pstack](https://github.com/kkgogogo17/pi-pstack).
-- This fork is by Jan Mayer ([heyjan](https://github.com/heyjan)), at [heyjan/pi-pstack-updated](https://github.com/heyjan/pi-pstack-updated).
+- This package is maintained by Jan Mayer ([heyjan](https://github.com/heyjan)), at [heyjan/pi-pstack-updated](https://github.com/heyjan/pi-pstack-updated).
 
