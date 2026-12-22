@@ -8,7 +8,7 @@ import { inspect } from "node:util";
 import { boundRun, chartRun, configText } from "./backends/cfg.ts";
 import { plainText } from "./backends/plain-text.ts";
 import { readConfig } from "./frontends/config.ts";
-import { parseDot } from "./frontends/dot.ts";
+import { parseDot, splitLines } from "./frontends/dot.ts";
 import { readCounterexample, readMarks } from "./frontends/marks.ts";
 import { readMessages } from "./frontends/messages.ts";
 import { initialOnlyProperties, readChecks, readSany, readSpec } from "./frontends/spec.ts";
@@ -55,10 +55,10 @@ export function* fileLines(file: string) {
         kept = end;
         continue;
       }
-      yield* buf.toString("utf8", 0, cut).split("\n");
+      yield* splitLines(buf.toString("utf8", 0, cut));
       kept = buf.copy(buf, 0, cut + 1, end);
     }
-    yield buf.toString("utf8", 0, kept);
+    yield* splitLines(buf.toString("utf8", 0, kept));
   } finally {
     fs.closeSync(fd);
   }
@@ -82,7 +82,7 @@ const runChild = (file: string, args: string[], options: { cwd: string; env: Nod
     execFile(
       file,
       args,
-      { encoding: "utf8", maxBuffer: 1 << 30, ...options },
+      { encoding: "utf8", maxBuffer: 1 << 30, windowsHide: true, ...options },
       (error, stdout, stderr) =>
         resolve({
           status: error ? (typeof error.code === "number" ? error.code : null) : 0,
@@ -93,14 +93,6 @@ const runChild = (file: string, args: string[], options: { cwd: string; env: Nod
     );
   });
 
-export const killGroup = (pid: number) =>
-  new Promise((resolve) =>
-    spawn("/bin/sh", ["-c", 'kill -s KILL -- "-$1"', "sh", String(pid)], { stdio: "ignore" }).on(
-      "exit",
-      resolve,
-    ),
-  );
-
 export const messageOf = (error: unknown) =>
   typeof error === "object" &&
   error !== null &&
@@ -109,27 +101,25 @@ export const messageOf = (error: unknown) =>
     ? error.message
     : inspect(error);
 
-const joined = (files: string[]): Output => {
-  const fds: number[] = [];
-  const sizes: number[] = [];
-  for (const f of files) {
-    const fd = fs.openSync(f, "r");
-    fds.push(fd);
-    sizes.push(fs.fstatSync(fd).size);
-  }
-  return {
-    *[Symbol.iterator]() {
-      for (let f = 0; f < fds.length; f++)
-        for (let pos = 0; pos < sizes[f];) {
-          const buf = Buffer.allocUnsafe(Math.min(PART, sizes[f] - pos));
-          const n = fs.readSync(fds[f], buf, 0, buf.length, pos);
+const joined = (files: string[]): Output => ({
+  *[Symbol.iterator]() {
+    for (const file of files) {
+      const fd = fs.openSync(file, "r");
+      try {
+        const size = fs.fstatSync(fd).size;
+        for (let pos = 0; pos < size;) {
+          const buf = Buffer.allocUnsafe(Math.min(PART, size - pos));
+          const n = fs.readSync(fd, buf, 0, buf.length, pos);
           if (!n) break;
           pos += n;
           yield buf.subarray(0, n);
         }
-    },
-  };
-};
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
+  },
+});
 
 const utf8 = new TextDecoder("utf-8", { ignoreBOM: true });
 
@@ -142,10 +132,10 @@ function* outputLines(output: Output) {
       rest = buf;
       continue;
     }
-    yield* utf8.decode(buf.subarray(0, cut)).split("\n");
+    yield* splitLines(utf8.decode(buf.subarray(0, cut)));
     rest = buf.subarray(cut + 1);
   }
-  yield utf8.decode(rest);
+  yield* splitLines(utf8.decode(rest));
 }
 
 const messagesOf = (output: Output): Iterable<Part> => ({
@@ -170,7 +160,7 @@ const runToFiles = (
     for (const f of files) fds.push(fs.openSync(f, "w"));
     let child: ChildProcess;
     try {
-      child = spawn(file, args, { ...options, stdio: ["ignore", ...fds] });
+      child = spawn(file, args, { ...options, windowsHide: true, stdio: ["ignore", ...fds] });
     } finally {
       for (const fd of fds) fs.closeSync(fd);
     }
@@ -279,7 +269,11 @@ function* only(marks: Iterable<Mark>, rules: Set<string>) {
   }
 }
 
-export async function check(specFile: string, configFile: string): Promise<CheckResult> {
+export async function check<T>(
+  specFile: string,
+  configFile: string,
+  consume: (result: CheckResult) => T,
+): Promise<T> {
   const cfg = readConfig({ file: configFile, text: fs.readFileSync(configFile, "utf8") });
   const checks = readChecks({ configFile, config: cfg });
   const folder = path.dirname(path.resolve(specFile));
@@ -298,6 +292,9 @@ export async function check(specFile: string, configFile: string): Promise<Check
         [
           `-Djava.io.tmpdir=${tmp}`,
           `-DTLA-Library=${folder}`,
+          "-Dfile.encoding=UTF-8",
+          "-Dstdout.encoding=UTF-8",
+          "-Dstderr.encoding=UTF-8",
           ...jvm,
           "-cp",
           tlc.jar,
@@ -477,13 +474,7 @@ export async function check(specFile: string, configFile: string): Promise<Check
             addPast(graph, counterexample, spec.variables, rule, past, excludes, find);
         }
         const properties = propertiesWith((trace) => lasso(graph, trace, spec.variables, find));
-        return {
-          ...common,
-          graph,
-          paths: undefined,
-          properties,
-          drawing,
-        };
+        return consume({ ...common, graph, paths: undefined, properties, drawing });
       }
     }
     const drawn = pathGraph(spec.variables);
@@ -493,14 +484,14 @@ export async function check(specFile: string, configFile: string): Promise<Check
       if (outcome === "broken" && messages)
         paths.push(drawn.bug(rule, readCounterexample(messages)));
     }
-    return {
+    return consume({
       ...common,
       graph: drawn.graph,
       paths,
       properties: propertiesWith(drawn.lasso),
       drawing: undefined,
-    };
+    });
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 50 });
   }
 }

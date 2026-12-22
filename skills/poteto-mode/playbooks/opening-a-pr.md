@@ -1,34 +1,13 @@
 ### Opening a PR
 
-Invoked at the end of other implementation playbooks. This step never supplies approval by itself. Obtain explicit confirmation before a push, PR creation or update, CI trigger, merge, or other external action. A bounded delegate returns local work when its brief forbids these actions.
+Invoked at the end of other implementation playbooks. Obtain explicit confirmation before pushing, creating or updating a PR, triggering CI, merging, or taking any other external or irreversible action. Name any CI the push or PR action will trigger. A delegate whose brief forbids external writes returns local work.
 
-**Worktree.** Work from a git worktree off trunk. Set each delegate's `cwd` explicitly. Give parallel writers separate worktrees. Preserve unrelated dirty work before moving to a fresh checkout. Never reset or discard user changes without confirmation.
+Work in a git worktree off trunk. Give parallel writers separate worktrees and set each delegate's `cwd`. Preserve unrelated work. Do not reset or discard user changes without confirmation. Rebase into small, landable commits. Use **unslop** before committing and **no-comments** before review. Apply **technical-writing** to titles, descriptions, and commit bodies.
 
-**Commits.** Commit useful units when authorized. Rebase into small ordered commits before opening PRs. Each commit is landable and tells one part of the story. Amend when a fix belongs in a just-made commit. Use a new commit for separable work. Bodies do not restate the subject.
+Use `type(scope): subject` with no trailing period. Name a real symbol when it carries the change. Write a one-minute PR body under 40 lines. Use these headings in order and omit empty sections except Scope: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs`, `## Blast Radius`, `## Verification`. State deliberate exclusions in Scope and include only rejected alternatives a reviewer would ask about. Give real run paths and outcomes. Link detailed evidence and attach media when it proves a claim.
 
-**PRs.** Inspect and clean the diff with **unslop** before commit and **no-comments** before review. Use **technical-writing** for titles, descriptions, and commit bodies, every layer except Diátaxis. Use one word per action, keep articles, and prefer plain verbs.
+Resolve the forge once. Default to `gh`. Prefer `origin pr` when its CLI exists and resolves the repository. Record any fallback. Never require `gt`. Stack only dependent follow-ups. The root targets trunk, and each child rebases onto its parent's tip and targets the parent branch. After the parent lands, follow `playbooks/shipping.md` step 4.
 
-**Titles.** Use Conventional Commits `type(scope): subject`, no trailing period. Types include `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, and `perf`. Scope names the area. Keep the subject short, imperative, and specific, naming a symbol when useful.
+Open ready, not draft. If the run exposes a PR tool, use it for the operations it owns and set its documented ready option explicitly (`draft: false` if supported). Pi pstack does not provide such a tool. Otherwise use `gh pr create --base <base-branch>` without `--draft` or `origin pr create --status open --base <base-branch>`. If it opened as a draft, get confirmation before marking it ready. Read the PR back and post the real URL in chat.
 
-**Descriptions.** Write a one-minute briefing for a reviewer who has the diff, not a lab notebook. Explain why, scope, risk, and proof. Keep the squash commit body under about 40 lines. Use these `##` headings in order. Drop empty sections except Scope:
-
-- `## Why`. One to three short sentences on the problem and approach. No SHAs or rebase genealogy.
-- `## What changed`. One to three bullets. Name symbols or paths only when they carry the change. Name both sides of a rename or retarget.
-- `## Scope`. Always present. One to three short items on coverage and deliberate exclusions. No file-by-file essay.
-- `## Tradeoffs`. Rejected alternatives the reviewer would otherwise ask about. Omit when there was no real choice.
-- `## Blast Radius`. One or two sentences on who or what changes and why that is safe or risky. If trunk is red, state the cost of leaving it red.
-- `## Verification`. One to three real run paths and outcomes. For perf, give one primary number with units, before to after, and link the artifacts. Keep methodology, lane recitals, and metric tables in the artifact.
-
-Attach screenshots or video when they prove a claim. Put full SHAs, lane reports, detailed checklists, and verdicts in linked artifacts rather than the body.
-
-**Forge.** Resolve once before the first PR operation. Default to GitHub CLI `gh`. If `command -v origin` succeeds and Origin can resolve the repository, prefer `origin pr` throughout. Otherwise record the fallback to `gh`. Never require Graphite `gt`. Forge selection does not authorize writes.
-
-**PR tools.** Pi pstack provides no built-in PR tool. If the current run separately exposes one, use it for the operations it owns, including create, edit, retarget, and readiness. Use the resolved forge for the rest. Do not invent a tool or its arguments.
-
-**Size and stacks.** Prefer five narrow PRs to one large PR. A stack is a base-branch chain. The root targets trunk. Each child rebases onto its parent's exact tip and targets the parent branch. After a parent lands, move its child onto trunk per `playbooks/shipping.md` step 4. Without another PR tool, create a child with `origin pr create --status open --base <parent-branch>` or `gh pr create --base <parent-branch>`. Retarget with `origin pr edit <pr> --base <parent-branch>` or `gh pr edit <pr> --base <parent-branch>`. Branch from trunk for independent work. Rebase on trunk before substantial stack work.
-
-**Readiness.** Open ready, never draft, after approval. For an exposed PR tool, set its documented ready option explicitly. With Origin pass `--status open`. With `gh` omit `--draft`. If still draft, mark ready through that tool or `origin pr ready <number>` or `gh pr ready <number>`. Read status back before referring to it.
-
-**Babysit.** Opening does not start babysitting. Post the URL and keep building. Finish the phase or stack. Run a separate pass when the user asks. Push back when feedback drifts from intent.
-
-A delegate authorized to open a PR runs diff cleanup and **no-comments**, then returns the URL without babysitting. An Autopilot-full or Autopilot-stack owner's explicit brief is the exception. It assigns babysit after the code-ready report and ends at merge-ready. That bounded lifecycle does not transfer root routing or verification ownership.
+Opening alone does not start babysitting. Keep building, or return the URL to the parent if delegated. Run Babysit separately when requested. An Autopilot owner's brief assigns babysitting after code-ready and does not transfer root verification or grant write approval.

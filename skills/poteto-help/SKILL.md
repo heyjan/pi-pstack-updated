@@ -80,8 +80,10 @@ Default to `/poteto-mode` for nontrivial work. Name a skill directly when the us
 | Pick role models, with no reasoning-budget setting | [`/setup-pstack`](../setup-pstack/SKILL.md), extension command |
 | Turn personal habits into a mode | [`/skill:automate-me`](../automate-me/SKILL.md) |
 | Propose skill edits from a finished run | [`/skill:reflect`](../reflect/SKILL.md) |
+| Audit agent-facing prose, enforce rules with checks, and test which instructions are worth keeping | [`/skill:no-prose`](../no-prose/SKILL.md) |
 | Rewrite a prompt deeper, not bigger, before sending it. It returns the prompt and does not do the task | [`/skill:sharpen`](../sharpen/SKILL.md) |
-| Show what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/skill:statechart`](../statechart/SKILL.md) |
+| Tell similar problems apart, learn the terms specialists use, and rewrite the brief with verified sources | [`/skill:reframe`](../reframe/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/skill:statechart`](../statechart/SKILL.md) |
 | Find the right workflow | `/skill:poteto-help` |
 
 These skills remain upstream-only and are not installed by this Pi port. Do not suggest their slash commands as available:
@@ -101,10 +103,11 @@ Close calls:
 
 - **how** explains mechanics. It starts one read-only `poteto-agent` delegate on the parent model and presents its explanation. **why** explains reasons. It answers from commits, PR discussions, and other records, cites what the authors wrote, and labels inferences. **teach** makes their results plain.
 - **arena** compares the same brief. **swarm** covers slices or races and reports one result.
-- **architect** may implement after settling design. Add "with checkpoint" to review before code.
+- **architect** compares two designs and uses **arena** for large or contested choices. Add "with checkpoint" to review before code.
 - **interrogate** reviews the diff. **blast-radius** probes breakage outside it.
 - **recall** spans recent chats. **ketchup** covers this chat since the last user turn. Session pickup resumes one specific handoff.
 - **figure-it-out** designs a bespoke run, including a standing multi-day program. Autonomous run drives one predicate.
+- **reflect** starts from a finished session. **no-prose** starts from existing docs and skills. Upstream-only **correct** starts from recurring mistakes.
 
 Cursor Team Kit's `deslop`, `control-cli`, and `control-ui`, and Cursor's `/loop` and `create-skill`, are not bundled Pi capabilities. Detect project drivers instead.
 
@@ -117,11 +120,11 @@ Playbooks are step lists inside poteto-mode, not slash commands. Describe the ta
 - "Take over this branch" routes to Session pickup.
 - "Pause safely" records a resumable checkpoint.
 - "Full autopilot on this queue" selects independent PR owners. "Autopilot, don't merge" selects Autopilot-stack, which is Autopilot-full without the merge. External writes still need approval.
-- "Run the eval playbook" selects a blinded agent-behavior experiment.
+- "Run the eval playbook" selects a blinded comparison with an unchanged baseline, deterministic checks first, and repeat trials when results vary.
 
-The [mode index](../poteto-mode/SKILL.md) lists every playbook. The [upstream verification guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md) is Cursor reference, not Pi shipping instructions.
+The [mode index](../poteto-mode/SKILL.md) lists every playbook. `poteto-agent` reads the [worker brief](../poteto-mode/worker.md) and its task, not the full mode by default. The [upstream verification guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md) is Cursor reference, not Pi shipping instructions.
 
-pstack has no planning skill. Asking for a multi-phase plan runs the [planning playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes a checked plan and stops before implementation. Prototype or architect settles open design questions first. Do not promise a Cursor Plan Mode integration.
+pstack has no planning skill. Asking for a multi-phase plan runs the [planning playbook](../poteto-mode/playbooks/multi-phase-plan.md), which hands back an evidence checklist and waits for explicit approval before execution. Prototype or architect settles open design questions first. Do not promise a Cursor Plan Mode integration.
 
 Principles are one-rule skills. Mode reads their leaves and cites the decisions they changed. Users can steer by name, such as "apply prove it works and show real output", or load `/skill:principle-<name>`. The mode's Principles index is the installed source. The [upstream principles guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md) describes the Cursor package.
 

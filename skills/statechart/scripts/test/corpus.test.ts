@@ -412,7 +412,7 @@ for (const [what, tla, where] of [
     { skip },
     async () => {
       const base = writeSpec("Broken", [...tla], "INIT Init\nNEXT Next\n");
-      await assert.rejects(check(`${base}.tla`, `${base}.cfg`), (error: Error) => {
+      await assert.rejects(check(`${base}.tla`, `${base}.cfg`, () => {}), (error: Error) => {
         assert.match(error.message, /^SANY could not read .*Broken\.tla \(exit 1\):\n/);
         assert.match(error.message, where);
         assert.doesNotMatch(error.message, /^\s+at tla2sany\./m);
@@ -430,8 +430,8 @@ test(
     const saved = process.env.TMPDIR;
     process.env.TMPDIR = tmp;
     try {
-      await check(`${login}.tla`, `${login}.cfg`);
-      await assert.rejects(check(`${base}.tla`, `${base}.cfg`), /SANY could not read/);
+      await check(`${login}.tla`, `${login}.cfg`, () => {});
+      await assert.rejects(check(`${base}.tla`, `${base}.cfg`, () => {}), /SANY could not read/);
     } finally {
       if (saved === undefined) delete process.env.TMPDIR;
       else process.env.TMPDIR = saved;

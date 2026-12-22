@@ -160,10 +160,11 @@ function childEnvironment(): NodeJS.ProcessEnv {
 async function temporaryPrompt(agent: AgentConfig): Promise<{ directory: string; file: string }> {
   const directory = await fsp.mkdtemp(path.join(os.tmpdir(), "pi-pstack-agent-"));
   const file = path.join(directory, `${agent.name.replace(/[^a-z0-9_.-]/gi, "_")}.md`);
-  let prompt = agent.systemPrompt.trim();
-  if (agent.name === "poteto-agent") {
-    prompt += `\n\nBefore any work, use the read tool to load ${path.join(packageRoot(), "skills/poteto-mode/SKILL.md")} in full. It is the canonical Pi pstack mode.`;
-  }
+  const workerBrief = path.join(packageRoot(), "skills", "poteto-mode", "worker.md");
+  const body = agent.systemPrompt.trim();
+  const prompt = agent.name === "poteto-agent"
+    ? `Before any work, use the read tool to load ${JSON.stringify(workerBrief)} in full.\n\n${body}`
+    : body;
   await fsp.writeFile(file, prompt, { encoding: "utf8", mode: 0o600 });
   return { directory, file };
 }

@@ -9,12 +9,9 @@ export const ROLE_NAMES = [
   "hillclimb",
   "judgment and prose",
   "hardest tasks",
-  "reflect tooling",
-  "reflect judgment, divergent, synthesizer",
   "arena runners",
   "arena cross-judge pool",
   "swarm workers",
-  "architect runners",
   "interrogate reviewers",
 ] as const;
 

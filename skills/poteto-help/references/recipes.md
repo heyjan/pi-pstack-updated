@@ -12,6 +12,7 @@ Replace placeholders with real paths and done checks. `/poteto-mode` is the stic
 - `/skill:teach explain why this fixes the cause rather than the symptom and what it trades off.`
 - `/poteto-mode take over this branch. read the decision log and continue pending work without redoing finished work.`
 - `/skill:sharpen <the prompt you're about to send>`
+- `/skill:reframe <what you're building, in your own words>`
 
 `in-your-own-words` is upstream-only, not an installed Pi command. Use the plain-word prompt above or read its public reference from the help map.
 
@@ -36,6 +37,7 @@ Replace placeholders with real paths and done checks. `/poteto-mode` is the stic
 ## Review and ship
 
 - `/skill:interrogate review the whole branch skeptically. no edits or nitpicks without a real regression.`
+- `/skill:no-prose audit <dir or repo>. show which rules we can enforce with checks and which prose needs a blinded comparison.`
 - `/skill:swarm check each package under <dir> with its check script. separate local worktrees and one report.`
 - `/poteto-mode prepare a PR with small ordered commits and evidence. ask before external writes.`
 - `/poteto-mode babysit PR <number> to merge-ready. ask before pushes, thread replies, or CI triggers.`

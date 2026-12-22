@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/cursor/plugins",
   "path": "pstack",
-  "commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
-  "version": "0.15.42",
-  "excludedSkills": ["correct", "in-your-own-words", "make-bot-ui", "create-formal-verification-skill", "maintain-formal-verification-skill", "ketchup-video", "reframe"],
+  "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "version": "0.15.51",
+  "excludedSkills": ["correct", "in-your-own-words", "make-bot-ui", "create-formal-verification-skill", "maintain-formal-verification-skill", "ketchup-video"],
   "notPorted": ["Cursor model defaults and slug migrations", "Orchestrate playbook (removed upstream in 0.15.43)"]
 }

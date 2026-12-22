@@ -75,7 +75,8 @@ test("every role used in skills exists and no retired role survives", async () =
   assert.ok(used.size > 0, "skills name at least one role");
   assert.deepEqual([...used].filter((role) => !ROLE_NAMES.includes(role)), []);
 
-  const retired = /how explorer|how explainer|how critics|why investigators|why synthesizer/;
+  const retired = /how explorer|how explainer|how critics|why investigators|why synthesizer|reflect tooling|reflect judgment, divergent, synthesizer|architect runners/;
+  assert.deepEqual(ROLE_NAMES.filter((role) => retired.test(role)), []);
   const allowed = new Map([
     ["CHANGELOG.md", "release notes record the retirement"],
     ["docs/upstream-sync/", "sync records describe the retirement"],
@@ -89,6 +90,9 @@ test("every role used in skills exists and no retired role survives", async () =
 test("Pi confirmation gates survive", () => {
   assert.match(read("skills/poteto-mode/SKILL.md"), /Always obtain explicit confirmation/);
   assert.match(read("skills/poteto-mode/playbooks/autopilot-full.md"), /only after explicit confirmation/);
+  assert.match(read("skills/poteto-mode/worker.md"), /Always obtain explicit confirmation.*before external or irreversible actions/);
+  assert.match(read("skills/reflect/SKILL.md"), /explicit approval.*before writing/);
+  assert.match(read("skills/poteto-mode/playbooks/multi-phase-plan.md"), /Execution starts only on the operator's explicit go/);
 });
 
 test("statechart launcher is executable", () => {
@@ -103,7 +107,17 @@ test("Pi manifest paths exist and excluded upstream skills stay absent", () => {
 test("npm pack ships the package and leaves out tests, sync tooling, and docs", () => {
   const [{ files }] = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: repo, encoding: "utf8" }));
   const paths = files.map((file) => file.path);
-  for (const required of ["skills/poteto-mode/SKILL.md", "extensions/pstack/index.ts"]) assert.ok(paths.includes(required), required);
-  const forbidden = /^(skills\/statechart\/scripts\/test|tests|scripts\/sync|docs)\//;
+  for (const required of [
+    "skills/poteto-mode/SKILL.md",
+    "skills/poteto-mode/worker.md",
+    "skills/reframe/SKILL.md",
+    "skills/no-prose/SKILL.md",
+    "extensions/pstack/index.ts",
+    "skills/statechart/scripts/statechart.cjs",
+    "skills/statechart/scripts/janitor.ts",
+    "skills/statechart/scripts/lean/Extract.lean",
+  ]) assert.ok(paths.includes(required), required);
+  const forbidden = /^(skills\/(?:statechart\/scripts\/test|(?:architect|reflect)\/references)|tests|scripts\/sync|docs)\//;
   assert.deepEqual(paths.filter((file) => forbidden.test(file)), []);
+  assert.deepEqual(paths.filter((file) => /\/check-plan\./.test(file)), []);
 });

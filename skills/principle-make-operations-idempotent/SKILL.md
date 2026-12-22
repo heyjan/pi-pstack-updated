@@ -6,19 +6,10 @@ disable-model-invocation: true
 
 # Make Operations Idempotent
 
-Design operations so they converge to the correct state regardless of how many times they run or where they start from. Every state-mutating operation should answer: "What happens if this runs twice? What happens if the previous run crashed halfway?"
+Make every state-changing operation converge to the correct state, no matter how many times it runs or where the previous run stopped.
 
-**Why:** Commands, lifecycle operations, and processing loops run where crashes, restarts, and retries are normal. If partial state changes the next run's outcome, every restart becomes a debugging session.
+Read the current state, compare it to the goal, and apply only the difference. Do not rely on what the previous run intended to do.
 
-**The pattern:**
-- Convergent startup: scan for existing state, clean stale artifacts, adopt live sessions
-- Content-based cleanup: compare by content equivalence, not creation order
-- Self-healing locks: use PID-based stale lock detection
-- Idempotent scheduling: failed work respawns cleanly, fresh input regenerated after each cycle
+Use evidence that lets the next run tell what is stale at every possible stopping point. This applies to locks, temporary files, partial records, and claimed jobs. For example, write to a temporary path and rename it into place.
 
-**The test:**
-1. What happens if this runs twice in a row?
-2. What happens if the previous run crashed at every possible point?
-3. Does re-execution converge to the same end state?
-
-If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
+Ask what happens if the operation runs twice or if the previous run crashed at each possible stopping point. If the answer depends on what the previous run left behind, add a reconciliation step.

@@ -2,9 +2,23 @@
 
 This file lists user-facing changes to `pi-pstack-updated`. Pi shows new entries after an update. Sync details live in [`docs/upstream-sync/`](docs/upstream-sync/README.md).
 
+## [0.1.1] - 2026-12-22
+
+- Ported pstack 0.15.51. Added `/skill:no-prose` to audit agent-facing instructions, replace enforceable rules with checks, and test which prose still helps.
+- The Eval playbook now preregisters decisions, pairs changes with an unchanged control, runs deterministic checks first, repeats noisy trials, and audits scoped traces for leaks. It presents blinded pairs for prose or judgment.
+- Ported pstack 0.15.49 and 0.15.50. `/skill:statechart` now compiles Lean 4 proofs into dependency charts, proof trees, and audit reports. It keeps the TLA+ workflow and adopts the shorter Statechart and SVG instructions.
+- Added `/skill:reframe` from upstream pstack 0.15.48. It distinguishes plausible interpretations of a brief, teaches domain terms with verified sources, and rewrites the brief without doing the work.
+- Reviewed the upstream range through 0.15.46. Shortened Poteto Mode, Arena, the PR and planning playbooks, both writing skills, and 14 principle skills. Kept Pi approval gates, model roles, and subagent limits.
+- `poteto-agent` starts with a compact worker brief instead of the full Poteto Mode skill. `/figure-it-out` no longer assumes every design needs an Arena panel.
+- `/reflect` reads the Pi transcript in one pass instead of starting four subagents. Explicit approval is still required before skill edits or tracker submissions.
+- `/architect` compares two designs without a panel by default and uses `/arena` for large or contested designs. The optional design checkpoint stays.
+- `/setup-pstack` no longer offers the two reflect roles or `architect runners`. Existing model files are left untouched.
+- Removed `check-plan` and its tests. The multi-phase planning playbook still reviews the evidence checklist and stops for explicit approval before execution.
+- Added a native Windows `/statechart` launcher, normalized TLC's CRLF output, and made worker-tree cleanup independent of a POSIX shell. Linux keeps its existing launcher and both systems use the existing Java and TLC setup.
+
 ## [0.1.0] - 2026-11-30
 
-First release as `pi-pstack-updated`. It continues `pi-pstack` 0.1.0 and tracks upstream pstack 0.15.42 (`bf0c7cd`). If you have `pi-pstack` installed, remove it before you install this package, because both register the `subagent` tool and the `/poteto-mode` and `/setup-pstack` commands.
+First release as `pi-pstack-updated`. It continues `pi-pstack` 0.1.0 and tracks upstream pstack 0.15.42 (`bf0c7cd`).
 
 ### Added
 

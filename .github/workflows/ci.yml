@@ -20,3 +20,43 @@ jobs:
       - run: npm test
       - uses: oven-sh/setup-bun@v2
       - run: npm run test:helpers
+
+  statechart-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Fetch the pinned TLC jar
+        shell: pwsh
+        run: |
+          $jar = Join-Path $env:RUNNER_TEMP "tla2tools.jar"
+          Invoke-WebRequest "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar" -OutFile $jar
+          if ((Get-FileHash $jar -Algorithm SHA256).Hash -ne "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88") {
+            throw "Unexpected TLC jar checksum"
+          }
+          "TLA2TOOLS=$jar" >> $env:GITHUB_ENV
+          "JAVA=$(Join-Path $env:JAVA_HOME 'bin\java.exe')" >> $env:GITHUB_ENV
+      - name: Fetch the pinned Lean toolchain
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $archive = Join-Path $env:RUNNER_TEMP "lean-4.34.1-windows.zip"
+          $sysroot = Join-Path $env:RUNNER_TEMP "statechart-lean"
+          Invoke-WebRequest "https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-windows.zip" -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne "457698d4e2132243e899ff32178d7ae63c16431d09ed9ad524d859c3581992af") {
+            throw "Unexpected Lean archive checksum"
+          }
+          New-Item -ItemType Directory -Path $sysroot | Out-Null
+          tar.exe -xf $archive --strip-components=1 -C $sysroot
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $sysroot 'bin\lean.exe'))) {
+            throw "Lean toolchain extraction failed"
+          }
+          "LEAN_SYSROOT=$sysroot" >> $env:GITHUB_ENV
+      - run: node --disable-warning=ExperimentalWarning --test skills/statechart/scripts/test/portable.test.ts skills/statechart/scripts/test/messages.test.ts

@@ -40,7 +40,15 @@ for (const mode of ["single", "parallel", "chain"]) {
     const cli = path.join(directory, "fake-pi.cjs");
     const originalScript = process.argv[1];
     try {
-      await writeFile(cli, `for (const message of ${JSON.stringify(messages)}) process.stdout.write(JSON.stringify({ type: "message_end", message }) + "\\n");\n`);
+      const workerPath = fileURLToPath(new URL("../skills/poteto-mode/worker.md", import.meta.url));
+      const kickoff = `Before any work, use the read tool to load ${JSON.stringify(workerPath)} in full.`;
+      await writeFile(cli, `
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const promptPath = process.argv[process.argv.indexOf("--append-system-prompt") + 1];
+assert.ok(readFileSync(promptPath, "utf8").startsWith(${JSON.stringify(kickoff)}));
+for (const message of ${JSON.stringify(messages)}) process.stdout.write(JSON.stringify({ type: "message_end", message }) + "\\n");
+`);
       let subagent;
       register({
         on() {},

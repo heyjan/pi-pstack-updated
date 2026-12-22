@@ -1,7 +1,7 @@
 {
   "name": "pi-pstack-updated",
-  "version": "0.1.0",
-  "description": "Maintained Pi port of Cursor pstack: Poteto Mode, 52 skills, playbooks, and isolated subagents, with explicit confirmation before external writes.",
+  "version": "0.1.1",
+  "description": "Maintained Pi port of Cursor pstack: Poteto Mode, 54 skills, playbooks, and isolated subagents, with explicit confirmation before external writes.",
   "license": "MIT",
   "author": "Jan Mayer (https://github.com/heyjan)",
   "homepage": "https://github.com/heyjan/pi-pstack-updated#readme",
@@ -26,6 +26,8 @@
   "files": [
     "extensions",
     "skills",
+    "!skills/architect/references",
+    "!skills/reflect/references",
     "!skills/statechart/scripts/test",
     "agents",
     "upstream.json",
@@ -46,7 +48,7 @@
     "test:package": "node --test tests/package.test.mjs",
     "test:extension": "node --test tests/subagent-content.test.mjs",
     "test:statechart": "cd skills/statechart/scripts && node --disable-warning=ExperimentalWarning --test test/*.test.ts",
-    "test:helpers": "cd skills/poteto-mode/scripts && bun install && bun test watch-pr check-plan.test.ts",
+    "test:helpers": "cd skills/poteto-mode/scripts && bun install && bun test watch-pr",
     "sync:upstream": "node scripts/sync/sync-upstream.mjs",
     "prepublishOnly": "npm test"
   },

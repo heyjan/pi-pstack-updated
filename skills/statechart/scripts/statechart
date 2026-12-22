@@ -13,12 +13,12 @@ entry=$(dirname "$self")/statechart.ts
 case $entry in
   */node_modules/*)
     src=$(dirname "$entry")
-    key=$(cd "$src" && find . -path ./test -prune -o -type f -name '*.ts' -print | LC_ALL=C sort | xargs cat | cksum | cut -d' ' -f1)
+    key=$(cd "$src" && find . -path ./test -prune -o -type f \( -name '*.ts' -o -name '*.lean' \) -print | LC_ALL=C sort | xargs cat | cksum | cut -d' ' -f1)
     dest=${XDG_CACHE_HOME:-$HOME/.cache}/pi-pstack/statechart-$key
     if [ ! -f "$dest/statechart.ts" ]; then
       mkdir -p "$(dirname "$dest")"
       tmp=$(mktemp -d "$dest.XXXXXX")
-      (cd "$src" && find . -path ./test -prune -o -type f -name '*.ts' -print | while read -r f; do mkdir -p "$tmp/$(dirname "$f")" && cp "$f" "$tmp/$f"; done)
+      (cd "$src" && find . -path ./test -prune -o -type f \( -name '*.ts' -o -name '*.lean' \) -print | while read -r f; do mkdir -p "$tmp/$(dirname "$f")" && cp "$f" "$tmp/$f"; done)
       cp "$src/package.json" "$tmp/"
       mv -T "$tmp" "$dest" 2>/dev/null || { [ -f "$dest/statechart.ts" ] || mv "$tmp" "$dest"; rm -rf "$tmp"; }
     fi

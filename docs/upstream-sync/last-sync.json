@@ -1,25 +1,77 @@
 {
   "upstream": "cursor/plugins",
   "upstreamPath": "pstack",
-  "commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
-  "upstreamVersion": "0.15.42",
+  "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "upstreamVersion": "0.15.51",
   "previousUpstream": {
-    "commit": "519d36aa98955bf680db01bcde5fdfba686dc901",
-    "version": "0.15.34"
+    "commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+    "version": "0.15.50"
   },
-  "portedOnto": "pi-pstack 0.1.0",
-  "releasedIn": "pi-pstack-updated 0.1.0",
+  "portedOnto": "pi-pstack-updated 0.1.0",
+  "releasedIn": "pi-pstack-updated 0.1.1",
   "upstreamCommitsPorted": [
     "ab1f702 (0.15.35)",
     "c742dd6 (0.15.36, not ported, Orchestrate removed as in 0.15.43 instead)",
-    "bf0c7cd (0.15.37-0.15.42)"
+    "bf0c7cd (0.15.37-0.15.42)",
+    "2f87c85 (0.15.43, portable workflow and skill changes)",
+    "0b46ec3 (0.15.46, Statechart Windows fixes)",
+    "2dd5c0c (0.15.47, add reframe)",
+    "9e278fe (0.15.48, distinguish ambiguous problems before reframing)",
+    "4d5593e (0.15.49, Lean 4 proof compilation)",
+    "eb55343 (0.15.50, shorter Statechart and rendering docs)",
+    "aa9d1df (0.15.51, no-prose and eval controls)"
+  ],
+  "reviewedNotPorted": [
+    "e58dd04 (0.15.44, Cursor Gemini defaults and migration)",
+    "dd24b67 (0.15.45, Cursor Gemini budget and migration)"
   ],
   "records": [
     "20261130T113521Z-upstream-bf0c7cd.md",
     "20261130T130126Z-add-sharpen-statechart.md",
-    "20261130-pi-fixes-orchestrate.md"
+    "20261130-pi-fixes-orchestrate.md",
+    "20261222T114538Z-shorter-workflows.md",
+    "20261222T123208Z-statechart-windows.md",
+    "20261222T153040Z-upstream-0b46ec3.md",
+    "20261222T160419Z-upstream-9e278fe.md",
+    "20261222T163614Z-upstream-eb55343.md",
+    "20261222T172143Z-upstream-aa9d1df.md"
   ],
   "steps": [
+    {
+      "change": "Port no-prose, eval controls, and help through upstream 0.15.51",
+      "at": "2026-12-22T17:21:43Z",
+      "validation": [
+        "npm test: 418 passed, 91 skipped",
+        "Isolated Pi no-prose audit and eval-plan smoke tests passed without edits or candidate runs"
+      ]
+    },
+    {
+      "change": "Port the Lean 4 Statechart compiler and shorter docs through upstream 0.15.50",
+      "at": "2026-12-22T16:36:14Z",
+      "validation": [
+        "npm test with Lean v4.34.1: 437 passed, 72 skipped",
+        "Packed POSIX and Node launchers passed real Lean and TLC smoke tests",
+        "Native Windows CI is configured but unrun"
+      ]
+    },
+    {
+      "change": "Port reframe through upstream 0.15.48",
+      "at": "2026-12-22T16:04:19Z",
+      "validation": [
+        "npm test: 319 passed, 72 skipped",
+        "Isolated Pi invocation distinguished two problems and rewrote the brief without edits"
+      ]
+    },
+    {
+      "change": "Reviewed upstream delta from 0.15.42 through 0.15.46",
+      "at": "2026-12-22T15:30:40Z",
+      "validation": [
+        "npm test: 319 passed, 72 skipped",
+        "npm run test:helpers: 54 passed",
+        "Live Pi delegate read the installed worker brief",
+        "Native Windows CI is configured but unrun"
+      ]
+    },
     {
       "change": "Scoped port of upstream 0.15.35 to 0.15.42",
       "at": "2026-11-30T11:35:21Z",

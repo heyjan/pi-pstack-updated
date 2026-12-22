@@ -102,6 +102,37 @@ for (const name of fs.readdirSync(corpus)) {
   });
 }
 
+function withWindowsLineEnds(text: string) {
+  const lines = text.split(/\r?\n/);
+  let depth = 0;
+  for (let i = 0; i < lines.length - 1; i++) {
+    if (/@!@!@STARTMSG \d+:\d+ @!@!@$/.test(lines[i])) depth++;
+    else if (/^@!@!@ENDMSG \d+ @!@!@$/.test(lines[i])) depth--;
+    if (!depth) lines[i] += "\r";
+  }
+  return lines.join("\n");
+}
+
+for (const name of fs.readdirSync(corpus)) {
+  test(`${name} replays TLC's Windows line endings without changing the report or chart`, () => {
+    const dir = copyCase(name, (d) => {
+      for (const f of fs.readdirSync(d)) {
+        const file = path.join(d, f);
+        if (f.endsWith(".out")) fs.writeFileSync(file, withWindowsLineEnds(read(file)));
+        if (f.endsWith(".dot")) fs.writeFileSync(file, read(file).replaceAll("\n", "\r\n"));
+      }
+    });
+    const r = run(dir);
+    assert.equal(r.stderr, "");
+    const first = path.join(dir, "verdict-1.exit");
+    const status = fs.existsSync(first) ? Number(read(first)) : 0;
+    assert.equal(r.status, status === 0 ? 0 : [11, 12, 13].includes(status) ? 1 : 2);
+    assert.equal(r.report, read(path.join(corpus, name, "report.md")));
+    assert.equal(read(path.join(r.out, "chart.mmd")), read(path.join(corpus, name, "chart.mmd")));
+    for (const f of r.files) assert.doesNotMatch(read(path.join(r.out, f)), /\r|@!@!@/, f);
+  });
+}
+
 const launcher = path.join(here, "../statechart");
 
 const launcherTools = () => {
