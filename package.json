@@ -27,6 +27,7 @@
     "extensions",
     "skills",
     "!skills/architect/references",
+    "!skills/poteto-mode/scripts/node_modules",
     "!skills/reflect/references",
     "!skills/statechart/scripts/test",
     "agents",

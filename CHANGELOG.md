@@ -15,6 +15,7 @@ This file lists user-facing changes to `pi-pstack-updated`. Pi shows new entries
 - `/setup-pstack` no longer offers the two reflect roles or `architect runners`. Existing model files are left untouched.
 - Removed `check-plan` and its tests. The multi-phase planning playbook still reviews the evidence checklist and stops for explicit approval before execution.
 - Added a native Windows `/statechart` launcher, normalized TLC's CRLF output, and made worker-tree cleanup independent of a POSIX shell. Linux keeps its existing launcher and both systems use the existing Java and TLC setup.
+- Excluded local PR watcher dependencies from the npm tarball. The watcher still installs from its bundled Bun lockfile.
 
 ## [0.1.0] - 2026-11-30
 

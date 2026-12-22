@@ -17,9 +17,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
       - uses: oven-sh/setup-bun@v2
       - run: npm run test:helpers
+      - run: npm test
 
   statechart-windows:
     runs-on: windows-latest

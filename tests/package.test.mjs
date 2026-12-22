@@ -104,12 +104,14 @@ test("Pi manifest paths exist and excluded upstream skills stay absent", () => {
   for (const name of upstream.excludedSkills) assert.ok(!existsSync(path.join(skillsDir, name)), `${name} is excluded`);
 });
 
-test("npm pack ships the package and leaves out tests, sync tooling, and docs", () => {
+test("npm pack ships the package without local dependencies, tests, sync tooling, or docs", () => {
   const [{ files }] = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: repo, encoding: "utf8" }));
   const paths = files.map((file) => file.path);
   for (const required of [
     "skills/poteto-mode/SKILL.md",
     "skills/poteto-mode/worker.md",
+    "skills/poteto-mode/scripts/bun.lock",
+    "skills/poteto-mode/scripts/watch-pr/watch-pr",
     "skills/reframe/SKILL.md",
     "skills/no-prose/SKILL.md",
     "extensions/pstack/index.ts",
@@ -119,5 +121,6 @@ test("npm pack ships the package and leaves out tests, sync tooling, and docs", 
   ]) assert.ok(paths.includes(required), required);
   const forbidden = /^(skills\/(?:statechart\/scripts\/test|(?:architect|reflect)\/references)|tests|scripts\/sync|docs)\//;
   assert.deepEqual(paths.filter((file) => forbidden.test(file)), []);
+  assert.deepEqual(paths.filter((file) => file.split("/").includes("node_modules")), []);
   assert.deepEqual(paths.filter((file) => /\/check-plan\./.test(file)), []);
 });

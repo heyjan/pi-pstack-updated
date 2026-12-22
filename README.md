@@ -218,7 +218,7 @@ The port replaces Cursor-only behavior with Pi equivalents:
 | cloud swarm workers and `cloud_base_branch` | local Pi workers in bounded batches, with a worktree as the task `cwd` |
 | Cursor Team Kit skills | capability detection and project-native verification tooling |
 
-The helper scripts in `skills/poteto-mode/scripts/` keep their upstream runtime, and their tests use Bun. The PR workflows in the skills need an authenticated `gh`.
+The helper scripts in `skills/poteto-mode/scripts/` keep their upstream runtime, and their tests use Bun. The PR watcher installs its Bun dependencies from the bundled lockfile on first use. The PR workflows need an authenticated `gh`.
 
 ## What's not included
 
